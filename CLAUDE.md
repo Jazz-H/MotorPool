@@ -1,7 +1,5 @@
 ## Purpose & direction
 
-> DRAFT: confirm
-
 **For:** Jazz first; also a shareable template anyone can "Make It Yours" (BACKLOG: shareable, portfolio-worthy).
 **Job:** one local-first hub for the vehicles she owns (the Garage) and the next build she's shopping for (the Car Build).
 **Direction:** Accounts Phase 4 (more sign-in providers, avatars, delete-account); the portfolio story; real car
