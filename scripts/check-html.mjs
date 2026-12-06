@@ -15,8 +15,19 @@
 import { readFile } from "node:fs/promises";
 
 const VOID = new Set([
-  "area", "base", "br", "col", "embed", "hr", "img", "input",
-  "link", "meta", "source", "track", "wbr",
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
 ]);
 
 const file = process.argv[2] ?? "index.html";
@@ -54,7 +65,9 @@ for (const m of html.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(\/?)>/g)) {
   // it was left unclosed and the browser is closing it implicitly.
   const depth = stack.findLastIndex((e) => e.tag === tag);
   if (depth === -1) {
-    problems.push(`${file}:${lineOf(m.index)}  stray </${tag}> with nothing open`);
+    problems.push(
+      `${file}:${lineOf(m.index)}  stray </${tag}> with nothing open`,
+    );
   } else {
     for (const e of stack.slice(depth + 1)) {
       problems.push(
