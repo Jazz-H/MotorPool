@@ -9,14 +9,26 @@
 // became a grid item inside the list instead of a sibling after it, and no
 // tooling could read the file at all. Prettier refused to parse it.
 //
-// This repo has no build step and no package.json on purpose, so this runs on
-// plain node rather than pulling in an HTML linter.
+// The app has no build step on purpose, so this runs on plain node rather than
+// pulling in an HTML linter. (package.json holds dev tools only; `npm run check`
+// runs this same file.)
 
 import { readFile } from "node:fs/promises";
 
 const VOID = new Set([
-  "area", "base", "br", "col", "embed", "hr", "img", "input",
-  "link", "meta", "source", "track", "wbr",
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "source",
+  "track",
+  "wbr",
 ]);
 
 const file = process.argv[2] ?? "index.html";
@@ -54,7 +66,9 @@ for (const m of html.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*?(\/?)>/g)) {
   // it was left unclosed and the browser is closing it implicitly.
   const depth = stack.findLastIndex((e) => e.tag === tag);
   if (depth === -1) {
-    problems.push(`${file}:${lineOf(m.index)}  stray </${tag}> with nothing open`);
+    problems.push(
+      `${file}:${lineOf(m.index)}  stray </${tag}> with nothing open`,
+    );
   } else {
     for (const e of stack.slice(depth + 1)) {
       problems.push(

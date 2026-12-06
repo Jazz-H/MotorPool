@@ -18,8 +18,8 @@
  * no longer resolves — so its keys were cleared on 2026-11-06.
  */
 window.MP_SUPABASE = {
-  url: '',
-  anonKey: '',  // publishable key — safe to commit, protected by RLS
+  url: "",
+  anonKey: "", // publishable key — safe to commit, protected by RLS
   // Sign-in methods to offer — remove any you haven't enabled in Supabase Auth.
-  providers: ['magiclink']
+  providers: ["magiclink"],
 };
