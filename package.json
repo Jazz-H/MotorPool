@@ -1,0 +1,16 @@
+{
+  "name": "motorpool",
+  "private": true,
+  "description": "Dev tools only (formatting, the pre-commit hook and the HTML check); nothing here ships in the app, which stays plain static files with no build step.",
+  "scripts": {
+    "prepare": "husky",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "node scripts/check-html.mjs"
+  },
+  "devDependencies": {
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.2"
+  }
+}
