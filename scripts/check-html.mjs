@@ -9,8 +9,9 @@
 // became a grid item inside the list instead of a sibling after it, and no
 // tooling could read the file at all. Prettier refused to parse it.
 //
-// This repo has no build step and no package.json on purpose, so this runs on
-// plain node rather than pulling in an HTML linter.
+// The app has no build step on purpose, so this runs on plain node rather than
+// pulling in an HTML linter. (package.json holds dev tools only; `npm run check`
+// runs this same file.)
 
 import { readFile } from "node:fs/promises";
 

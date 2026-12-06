@@ -9,7 +9,7 @@ unless you sign in. See `CLAUDE.md` for its purpose and `BACKLOG.md` for what's 
 The app needs nothing installed. `package.json` holds dev tools only (nothing in it ships):
 
 - Prettier 3.10.2 with its defaults (`.prettierrc.json` is `{}`), Husky 9.1.7 and lint-staged 17.6.3, pinned exactly.
-- Node 22 or later.
+- Node 22.22.1 or later (lint-staged 17 needs it).
 
 Once per clone, run `npm ci` (not `npm install`, which can rewrite the lockfile). It installs the tools and turns on
 the pre-commit hook, which formats the files you stage.
